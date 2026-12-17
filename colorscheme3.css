@@ -1,0 +1,16 @@
+/* Colorscheme 3. Nyhavn houses: mandarin, dishy coral, blue chip, sapphire, auric, greenfield, creamery. */
+:root {
+  --navy: #1a3a66;
+  --navy-deep: #102040;
+  --ivory: #f3e6d4;
+  --ivory-2: #e5d4bc;
+  --panel-mandarin: #f0d3a6;
+  --panel-blue: #d4deee;
+  --cream: #fbf6ee;
+  --ink: #402624;
+  --coral: #d79950;
+  --coral-deep: #b56a32;
+  --coral-hot: #e3ad62;
+  --dust: #2f5694;
+  --line: rgba(64, 38, 36, 0.18);
+}

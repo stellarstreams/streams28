@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streams28: The Population Edition</title>
+  <meta name="description" content="Copenhagen, 3–7 July 2028.">
+  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="colorscheme3.css?v=4">
+</head>
+<body>
+  <a class="skip" href="#aims">Skip to content</a>
+  <header class="hero" id="top">
+    <div class="hero-motion" aria-hidden="true">
+      <canvas id="yawCanvas"></canvas>
+    </div>
+    <nav class="hero-nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Streams28">
+        <svg class="brand-mark" viewBox="0 0 656 327" aria-hidden="true">
+<path class="ink" fill-rule="evenodd" d="M601.0 70.5L595.5 70.0L595.5 65.0L594.0 61.5L592.5 62.0L591.5 70.0L585.5 70.0L588.5 55.0L582.5 48.0L582.5 40.0L588.0 34.5L591.5 33.0L591.5 22.0L587.5 16.0L588.5 9.0L591.0 7.5L597.0 7.5L600.5 12.0L600.5 16.0L596.5 23.0L596.5 33.0L603.5 38.0L605.5 43.0L605.5 48.0L599.5 56.0L601.5 70.0Z M578.0 124.5L577.5 80.0L579.5 76.0L582.0 74.5L605.0 74.5L607.0 75.5L609.5 80.0L609.5 96.0L604.5 106.0L599.0 110.5L598.5 94.0L595.0 88.5L592.0 88.5L590.5 90.0L590.5 97.0L589.5 98.0L588.5 117.0L585.0 120.5L578.5 124.0Z M407.0 252.5L386.0 251.5L384.5 250.0L384.5 229.0L382.5 219.0L376.5 206.0L360.5 180.0L355.5 168.0L354.5 162.0L354.5 119.0L355.5 118.0L355.5 111.0L358.5 105.0L361.0 102.5L370.0 98.5L394.0 98.5L404.0 103.5L406.5 107.0L408.5 113.0L408.5 161.0L385.5 161.0L385.5 133.0L384.5 132.0L384.0 116.5L380.0 117.5L378.5 121.0L378.5 158.0L382.5 172.0L397.5 196.0L406.5 214.0L407.5 219.0L407.5 252.0Z M437.0 254.5L415.0 253.5L413.5 252.0L413.5 234.0L418.5 218.0L436.5 183.0L442.5 166.0L443.5 160.0L443.5 117.0L440.0 116.5L437.5 119.0L436.5 161.0L414.0 161.5L413.5 113.0L416.5 106.0L421.0 101.5L429.0 98.5L454.0 98.5L461.0 101.5L464.5 105.0L468.5 115.0L468.5 161.0L466.5 172.0L461.5 187.0L441.5 228.0L438.5 238.0L437.5 254.0Z M477.0 250.5L473.5 250.0L472.5 207.0L477.5 196.0L483.5 191.0L476.5 185.0L473.5 179.0L473.5 110.0L475.5 106.0L479.0 102.5L489.0 98.5L511.0 98.5L522.5 104.0L527.5 116.0L527.5 171.0L526.5 178.0L524.5 183.0L515.5 191.0L524.5 199.0L526.5 203.0L527.5 206.0L527.5 226.0L519.0 234.5L509.0 239.5L504.0 240.5L502.5 204.0L499.0 202.5L496.5 205.0L495.5 209.0L495.5 244.0L491.0 246.5L477.5 250.0ZM502.5 181.0L503.5 180.0L503.5 117.0L502.0 115.5L497.0 115.5L495.5 119.0L495.5 179.0L497.0 181.5L502.0 181.5Z M43.0 291.5L20.0 291.5L17.0 290.5L9.5 284.0L7.5 278.0L8.0 228.5L29.5 229.0L30.5 273.0L34.0 274.5L36.5 270.0L36.5 242.0L34.5 229.0L29.5 216.0L11.5 183.0L7.5 172.0L7.5 113.0L10.5 106.0L13.0 103.5L23.0 99.5L46.0 99.5L51.0 101.5L56.5 107.0L59.5 115.0L59.0 163.5L37.5 163.0L36.5 161.0L35.5 118.0L32.0 117.5L30.5 119.0L30.5 152.0L29.5 157.0L31.5 169.0L38.5 185.0L56.5 218.0L59.5 229.0L59.5 276.0L54.0 286.5L43.5 291.0Z M87.0 290.5L73.5 290.0L73.5 119.0L63.5 118.0L63.5 100.0L107.5 100.0L107.5 117.0L96.5 119.0L95.5 288.0L87.5 290.0Z M117.0 285.5L111.5 285.0L111.5 100.0L143.0 99.5L150.0 100.5L155.0 102.5L158.5 106.0L161.5 113.0L161.5 185.0L159.5 190.0L151.5 197.0L158.5 204.0L161.5 211.0L161.5 275.0L147.0 279.5L139.5 279.0L138.5 210.0L134.0 208.5L133.5 236.0L132.5 237.0L132.5 281.0L117.5 285.0ZM136.5 188.0L139.5 185.0L139.5 118.0L133.0 117.5L132.5 187.0L136.0 188.5Z M170.0 274.5L166.5 274.0L166.5 100.0L204.5 100.0L204.5 116.0L188.5 118.0L188.5 184.0L203.0 184.5L204.5 189.0L204.5 201.0L203.0 202.5L188.5 203.0L188.5 258.0L203.0 258.5L204.5 260.0L204.5 267.0L170.5 274.0Z M210.0 266.5L207.5 266.0L207.5 259.0L208.5 258.0L209.5 221.0L210.5 220.0L210.5 205.0L211.5 204.0L211.5 189.0L212.5 188.0L212.5 173.0L213.5 172.0L217.5 100.0L250.0 99.5L251.5 103.0L261.5 257.0L252.0 259.5L241.0 260.5L239.5 251.0L239.5 236.0L229.0 235.5L227.5 262.0L221.0 264.5L210.5 266.0ZM237.5 218.0L236.5 163.0L234.0 148.5L232.5 156.0L231.5 190.0L230.5 191.0L230.5 218.0L237.0 218.5Z M273.0 256.5L265.5 256.0L265.5 100.0L298.5 100.0L305.5 192.0L307.0 197.5L308.5 193.0L308.5 183.0L309.5 182.0L309.5 172.0L310.5 171.0L316.5 100.0L349.5 100.0L349.5 249.0L327.5 250.0L327.5 204.0L326.5 203.0L326.0 179.5L321.5 227.0L320.5 228.0L320.5 237.0L317.5 251.0L295.5 252.0L291.5 224.0L287.0 175.5L286.5 207.0L285.5 208.0L285.5 253.0L284.0 254.5L273.5 256.0Z M559.0 195.5L558.5 163.0L559.5 158.0L563.5 150.0L570.5 142.0L581.0 133.5L604.0 118.5L611.5 110.0L613.5 102.0L615.0 100.5L617.5 105.0L619.5 114.0L618.5 135.0L616.5 141.0L610.5 151.0L599.0 161.5L574.0 178.5L559.5 195.0Z M485.0 316.5L468.0 316.5L468.0 315.5L487.0 311.5L503.0 306.5L528.0 294.5L544.0 283.5L564.0 266.5L577.0 257.5L622.0 232.5L632.5 222.0L640.0 200.5L644.5 214.0L645.5 244.0L642.5 255.0L638.5 262.0L628.0 272.5L619.0 278.5L609.0 283.5L574.0 296.5L550.0 304.5L523.0 311.5L498.0 315.5L485.5 316.0Z M377.0 250.5L363.0 250.5L355.5 249.0L355.5 217.0L377.5 217.0L377.5 250.0Z M647.0 318.5L533.5 318.0L593.0 300.5L625.0 288.5L637.5 279.0L647.0 260.5L647.5 318.0Z M191.0 308.5L189.5 308.0L191.0 306.5L197.0 304.5L240.0 294.5L271.0 289.5L287.0 288.5L288.0 287.5L301.0 287.5L302.0 286.5L373.0 286.5L374.0 287.5L395.0 287.5L396.0 288.5L432.0 289.5L433.0 290.5L458.0 289.5L504.0 279.5L524.0 272.5L544.0 262.5L545.5 264.0L528.0 276.5L497.0 292.5L480.0 298.5L446.0 305.5L421.0 306.5L420.0 305.5L391.0 304.5L390.0 303.5L353.0 300.5L352.0 299.5L340.0 299.5L339.0 298.5L294.0 297.5L293.0 298.5L270.0 298.5L269.0 299.5L237.0 301.5L191.5 308.0Z"/>
+<path class="ribbon" fill-rule="evenodd" d="M48.0 309.5L37.0 309.5L40.0 307.5L94.0 297.5L164.0 281.5L215.0 271.5L268.0 263.5L298.0 261.5L299.0 260.5L316.0 260.5L317.0 259.5L361.0 259.5L362.0 260.5L380.0 260.5L381.0 261.5L393.0 261.5L407.0 263.5L444.0 264.5L445.0 263.5L466.0 262.5L492.0 256.5L519.0 244.5L531.0 236.5L570.0 200.5L605.0 177.5L617.5 165.0L625.5 151.0L628.0 143.5L629.5 146.0L634.5 170.0L634.5 185.0L630.5 194.0L624.5 203.0L615.0 212.5L602.0 221.5L548.0 250.5L514.0 263.5L486.0 270.5L459.0 274.5L448.0 274.5L447.0 275.5L398.0 275.5L397.0 274.5L376.0 274.5L375.0 273.5L304.0 273.5L303.0 274.5L275.0 275.5L274.0 276.5L246.0 278.5L245.0 279.5L202.0 284.5L128.0 297.5L122.0 297.5L96.0 302.5L48.5 309.0Z"/>
+</svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#aims">About</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#copenhagen">Visiting Copenhagen</a></li>
+        <li><button type="button" class="register indico-later">Register</button></li>
+      </ul>
+    </nav>
+    <div class="hero-copy">
+      <p class="kicker">Copenhagen · 3–7 July 2028 · Niels Bohr Institute</p>
+      <h1 class="lockup">
+        <span class="main">STREAMS28</span>
+        <span class="sub">THE POPULATION EDITION</span>
+      </h1>
+      <p class="dek"></p>
+      <div class="hero-actions">
+        <a class="ghost" href="#aims">Explore the meeting <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <img class="hero-still" id="heroStill" src="assets/hero.jpg" alt="">
+    <p class="hero-note">Particle spray streams evolved in a FIRE m12b time-evolving potential</p>
+  </header>
+
+  <main id="aims">
+    <section class="wrap science">
+      <p class="eyebrow">The Goal</p>
+      <div class="goal">
+        <p>Looking toward 2028, Rubin, Roman, Euclid, and complementary surveys promise a wealth of new observations of stellar streams and other tidal debris, alongside advances in modeling both individual systems and entire populations. Streams spanning different orbits, ages, and environments offer complementary probes of gravitational structure, helping distinguish dark matter signatures from the effects of baryonic perturbers and a galaxy’s dynamical history. The abundance, morphology, and distribution of tidal debris also reveal how galaxies accrete and disrupt their satellites, connecting individual systems to the assembly histories of their hosts. Realizing the full potential of these populations requires a shared understanding of how they form, evolve, and enter our observational samples. Building on <a href="https://stellarstreams.org/streams21/">Streams21</a>, <a href="https://stellarstreams.org/streams22/">Streams22</a>, and <a href="https://stellarstreams.org/streams24/">Streams24</a>, <b>Streams28: The Population Edition</b> will bring together researchers from around the world to connect discovery, population modeling, and inference. The conference’s central objective is to identify the key challenges in comparing observed and predicted debris populations and establish priorities for turning these comparisons into robust constraints on dark matter and galaxy formation.</p>
+      </div>
+    </section>
+
+    <section class="wrap visit-wrap" id="program">
+      <p class="eyebrow">The Meeting</p>
+      <div class="visit">
+        <article id="register">
+          <h2>Registration and abstracts</h2>
+          <p><button type="button" class="indico-later">Registration</button> · <button type="button" class="indico-later">Call for abstracts</button></p>
+        </article>
+        <article>
+          <h2>Program</h2>
+          <p><button type="button" class="indico-later">Timetable</button></p>
+        </article>
+        <article>
+          <h2>Venue and travel</h2>
+          <p><a href="#venue-map">Niels Bohr Building, Copenhagen</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap speakers" id="speakers">
+      <p class="eyebrow">Keynote Speakers</p>
+      <ul class="speaker-row">
+        <li>Ting<br>Li</li>
+        <li>Nora<br>Shipp</li>
+        <li>Vasily<br>Belokurov</li>
+        <li>Adrian<br>Price-Whelan</li>
+        <li>Ana<br>Bonaca</li>
+      </ul>
+    </section>
+
+    <section class="wrap when" aria-labelledby="dates-heading">
+      <p id="dates-heading" class="eyebrow">Key Dates</p>
+      <ul class="dates">
+        <li><time datetime="2027-12-01">01 December 2027</time> Announcement and abstract submission opens</li>
+        <li><time datetime="2028-02-01T23:59:00+01:00">01 February 2028</time> Abstract deadline <span class="deadline-time">01 Feb 11:59 pm CET</span></li>
+        <li><time datetime="2028-03-03">03 March 2028</time> Outcome of abstracts announced</li>
+        <li><time datetime="2028-03-17">17 March 2028</time> Registration opens</li>
+        <li><time datetime="2028-03-31">31 March 2028</time> Registration closes</li>
+        <li><time datetime="2028-07-03/2028-07-07">3–7 July 2028</time> Meeting</li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="plan" id="copenhagen" aria-labelledby="visit-heading">
+    <div class="wrap">
+      <p id="visit-heading" class="eyebrow">Plan your visit</p>
+      <figure class="venue-map" id="venue-map">
+        <iframe title="Map of the conference and places to eat and visit" src="https://www.google.com/maps/d/embed?mid=1JRgBKNbz7cnsPNId03yWc5yjeTimrt0&amp;hl=en&amp;ll=55.686,12.575&amp;z=12" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <figcaption>Conference location: Niels Bohr Building, Jagtvej 155A, 2200 København. Zoom out to see recommendations outside the city. If you're using public transit, you can purchase a ticket in the <a href="https://www.rejsekort.dk/en-us/">Rejsekort app</a>. If you're cycling, read the City of Copenhagen's <a href="https://international.kk.dk/live/transport-and-parking/cycling-in-copenhagen">cycling rules</a>.</figcaption>
+      </figure>
+      <div class="plan-grid">
+        <article class="stay">
+          <h2>Where to stay</h2>
+          <ul class="hotels">
+            <li><span>Hotel Nora</span> Nørrebrogade 18B</li>
+            <li><span>Scandic Nørreport</span></li>
+            <li><span>Scandic Webers</span> Vesterbrogade</li>
+            <li><span>Scandic Front</span> Ofelia Plads</li>
+            <li><span>Hotel Kong Arthur</span></li>
+            <li><span>Hotel Ibsens</span></li>
+            <li><span>Wake-Up Copenhagen Borgergade</span> in the heart of Copenhagen</li>
+            <li><span>Wake-Up Copenhagen</span> Carsten Niebuhrs Gade, across from the Tivoli Hotel</li>
+            <li><span>Wake-Up Copenhagen</span> Bernstorffsgade</li>
+            <li><span>Comfort Hotel Vesterbro</span></li>
+            <li><span>Guldsmeden Islands Brygge</span> Guldsmeden has other hotels in the inner city, at higher rates</li>
+          </ul>
+          <p class="visit-note">To have a kitchen, look up an “aparthotel” rather than Airbnb.</p>
+        </article>
+        <article class="eat">
+          <h2>Where to eat</h2>
+          <p class="rec-intro">Picks from the local organizers. Click a name and scroll to see their list.</p>
+          <ul class="hotels">
+            <li>
+              <details class="rec">
+                <summary><span>Helena</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://hartbageri.com/">Hart</a></span> bakery, for the sourdough bun and bread</li>
+                  <li><span><a href="https://www.junothebakery.com/">Juno</a></span> bakery, for the cardamom bun</li>
+                  <li><span><a href="https://www.emmerys.dk/">Emmerys</a></span> bakery, for their tebirkes. I think they do them best!</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Adriana</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://www.junothebakery.com/">Juno</a></span> best bakery in Copenhagen, imo. Get the cardamom bun!</li>
+                  <li><span><a href="https://goldfinch.dk/">Goldfinch</a></span> restaurant, speakeasy vibes</li>
+                  <li><span><a href="https://cofoco.dk/en/restaurant/delphine">Delphine</a></span> restaurant, Mediterranean food in Vesterbro</li>
+                  <li><span><a href="https://cofoco.dk/en/llama">Llama</a></span> restaurant, Latin American food by Kongens Nytorv</li>
+                  <li><span><a href="https://cofoco.dk/vaekst/">Vækst</a></span> restaurant, Nordic food in a greenhouse dining room</li>
+                  <li><span><a href="https://www.helgesost.dk/">Helges Ost</a></span> deli, awesome takeaway sandwiches to eat on the benches by the lakes</li>
+                  <li><span><a href="https://www.visitcopenhagen.com/copenhagen/planning/kompa-9-gdk821096">Kompa' 9</a></span> cosy cafe downtown</li>
+                  <li><span><a href="https://osterberg-ice.dk/">Østerberg</a></span> ice cream, a scoop and a rotating soft serve flavor of the week</li>
+                  <li><span><a href="https://www.12cph.dk/locations">Ø12</a></span> cafe, for brunch</li>
+                </ul>
+              </details>
+            </li>
+            <li><span>Julie</span></li>
+            <li>
+              <details class="rec">
+                <summary><span>Sarah</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://bakabistro.dk/">Baka d’Busk</a></span> vegetarian restaurant in Nørrebro, and sooo good</li>
+                  <li><span><a href="https://selfish-cph.com/">Selfish Elmegade</a></span> sushi restaurant</li>
+                  <li><span><a href="https://www.chula.dk/en">Chula</a></span> taco restaurant, yummy tacos!</li>
+                  <li><span><a href="https://maps.app.goo.gl/SCNkp4bneEEPNhuS9">Original Coffee</a></span> cafe by the lakes, bun with butter and cheese</li>
+                  <li><span><a href="https://www.labanchina.dk/">La Banchina</a></span> restaurant, and you can jump in the harbor</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Alex</span></summary>
+                <ul class="hotels">
+                  <li>Malmö, Sweden (about 40 min by train across). It's way cheaper!</li>
+                  <li><span><a href="https://lillakafferosteriet.se/">Lilla Kafferosteriet</a></span> amazing for coffee and kanelbulle or kardemummabulle</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Maya</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://maps.app.goo.gl/Xo2c9nX1SAWBLGZV8">Comé Rice Kitchen</a></span> onigiri, with vegetarian and vegan options</li>
+                  <li><span><a href="https://maps.app.goo.gl/caRfFBBDhz54pYWp8">Madenitaly</a></span> vegan Italian restaurant, try the tiramisu!</li>
+                  <li><span><a href="https://maps.app.goo.gl/ADnPjPz8hdXMYvwEA">Hidden Dimsum</a></span> dim sum restaurant, with vegetarian and vegan options</li>
+                  <li><span><a href="https://maps.app.goo.gl/arKQVw4gGEyg1iPu7">Kaf</a></span> bakery, best vegan bakery in town!</li>
+                  <li><span><a href="https://maps.app.goo.gl/atP9XBBRrvdqXuxs8">Falafelkælderen</a></span> best falafel in town! Get the falafel over the shwarma. Vegan options</li>
+                  <li><span><a href="https://selvacopenhague.com/">Selva</a></span> Brazilian omelets, with vegan and gluten-free options</li>
+                  <li><span><a href="https://maps.app.goo.gl/Cfr6TEPfx75N7QXe7">Sushi Nord</a></span> sushi restaurant on the water, with vegan options</li>
+                  <li><span>Sing Tehus</span> tea house, best matcha in town. Take time to sip there if you can to enjoy the atmosphere. <a href="https://maps.app.goo.gl/4L1NsgMLYAHQADR28">Østerbro</a> and <a href="https://maps.app.goo.gl/ZMiVZtrsTY856TSu7">Værnedamsvej</a></li>
+                  <li><span><a href="https://maps.app.goo.gl/QRy4KYuEv8XMcgYg7">Belanja</a></span> Malaysian restaurant, with vegan options. Try the brioche bun with curry</li>
+                  <li><span><a href="https://maps.app.goo.gl/P5hAhkuJ36pwLHF7A">Bistro Verde</a></span> vegan casual fine dining. Try the Carbonara!</li>
+                  <li><span><a href="https://maps.app.goo.gl/Lqb9hVo4fi6wMnh86">Mosob</a></span> Ethiopian restaurant, with vegan and gluten-free options</li>
+                  <li><span><a href="https://maps.app.goo.gl/WmSpoXiaT8A7hdg68">Sasaa</a></span> Pan-African restaurant, with vegan options</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Hanneke</span></summary>
+                <ul class="hotels">
+                  <li><span>Saftig</span> cafe</li>
+                  <li><span>Coffee Collective</span> cafe</li>
+                  <li><span>Kong Hans</span> bakery, try their spandauer</li>
+                  <li><span>Rondo</span> bakery, their brunsviger is awesome, their saffron buns too</li>
+                  <li><span>Andersen &amp; Maillard</span> bakery and cafe, try their BMO with the salt pepper bun</li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+          <p class="visit-note">We recommend making a reservation about a week in advance for popular restaurants and larger groups.</p>
+        </article>
+        <article class="see">
+          <h2>While you're here</h2>
+          <p class="rec-intro">Picks from the local organizers. Click a name and scroll to see their list.</p>
+          <ul class="hotels">
+            <li>
+              <details class="rec">
+                <summary><span>Helena</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://www.aabenbryg.dk/nordhavn">Nordhavn</a></span> a new trendy area, restaurants, and the Åben beer bar. In summer they usually have the Tour de France on a big screen outside</li>
+                  <li><span><a href="https://www.visitcopenhagen.com/copenhagen/planning/konditaget-luders-gdk1091081">Lüders</a></span> the red roof in Nordhavn. Walk the stairs around the building for a view, and there is harbor swimming too</li>
+                  <li><span><a href="https://reffen.dk/en/">Reffen</a></span> bicycle out to the street food market and hang in the cozy beach chairs</li>
+                  <li><span>Christiania</span> freetown</li>
+                  <li><span><a href="https://noma.dk/">Noma</a></span> restaurant, with its own greenhouses</li>
+                  <li><span><a href="https://www.visitcopenhagen.com/copenhagen/planning/maersk-tower-gdk1106530">Mærsk Tårnet</a></span> University of Copenhagen in Nørrebro. Elevator to the 15th floor for a panorama. Free</li>
+                  <li><span><a href="https://goboat.dk/">Canal tour or GoBoat</a></span> sightseeing on the canals, or rent a boat and cruise inner Copenhagen</li>
+                  <li><span>Botanical Garden</span> free to enter. Some fees for the special greenhouses</li>
+                  <li><span><a href="https://www.tivoli.dk/en">Tivoli</a></span> the fancy, fairytale experience</li>
+                  <li><span><a href="https://jazzfestival.dk/">Copenhagen Jazz Festival</a></span> usually the first week of July, mostly free outdoor concerts</li>
+                  <li><span>Bakken</span> free amusement park outside the city, in the deer park, with deer living in the woods</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Adriana</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://www.kongernessamling.dk/en/rosenborg/">Rosenborg Castle</a></span> castle and gardens</li>
+                  <li><span>Nyhavn</span> harbor, touristy, but classic</li>
+                  <li><span><a href="https://denkongeligesamling.dk/en/christiansborg-palace/">Christiansborg</a></span> palace, incredible tapestries in the reception rooms that tell the history of Denmark</li>
+                  <li><span><a href="https://svoemkbh.kk.dk/en/swimming-facilities/havnen/dyppezoner/sandkaj">Sandkaj</a></span> harbor swimming in Nordhavn</li>
+                  <li><span>Amager Strandpark</span> beach</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Julie</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://www.smk.dk/en/">Østre Anlæg</a></span> park around SMK, the national art museum. Lovely to stroll or sit in the grass, with lakes, birds, and many different trees</li>
+                  <li><span>Harbour walk</span> along the harbour on the Amager/Christianshavn side</li>
+                  <li><span>Frederiksberg Have</span> park. If you're lucky, you can see the elephants in the zoo, completely for free (and they have two babies!!)</li>
+                  <li><span>Christiania</span> classic, and in the summertime they host many interesting outdoor concerts</li>
+                  <li><span>Harbour swimming</span> legal places to jump in: Kalvebod Bølge, Sandkaj, and <a href="https://www.labanchina.dk/">La Banchina</a> if you want a drink as well. The legal areas are encircled by buoy belts</li>
+                  <li><span><a href="https://kayakbar.dk/en/">Kayak Bar</a></span> sunset drink by the water. They also rent sit-on-top kayaks</li>
+                  <li><span>Nyhavn</span> pretty and cute, but the cafes are quite expensive and touristy. If you go, go for the vibes</li>
+                  <li><span><a href="https://www.sommerdans.dk/">Sommerdans</a></span> free dancing lessons and social dancing, Monday–Thursday evenings in Fælledparken through most of July. No sign-up</li>
+                  <li><span>Dronning Louises Bro</span> my favourite is to sit here, around Søerne, on the harbour, or on a park bench, with a beer and good company. Many bars serve to-go drinks</li>
+                  <li><span><a href="https://glyptoteket.com/">Glyptoteket</a></span> museum, if the weather is bad</li>
+                  <li><span><a href="https://www.experimentarium.dk/">Experimentarium</a></span> museum in Hellerup, good for kids but also fun for playful adults</li>
+                  <li><span><a href="https://louisiana.dk/">Louisiana</a></span> museum outside the city, if you're willing to spend a train ride getting there</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Sarah</span></summary>
+                <ul class="hotels">
+                  <li><span>Assistens Kirkegård</span> cemetery and park, Kierkegaard and Niels Bohr’s graves</li>
+                  <li><span><a href="https://reffen.dk/en/">Reffen</a></span> street food market</li>
+                  <li><span><a href="https://copenhagencontemporary.org/en">Copenhagen Contemporary</a></span> museum next to Reffen</li>
+                  <li><span><a href="https://mayhemkbh.dk/">Mayhem</a></span> music venue, fun/experimental gigs</li>
+                  <li><span><a href="https://loppen.dk/">Loppen</a></span> music venue, often has tickets day of, and a fun, smaller spot!</li>
+                  <li><span><a href="https://alicecph.com/en">Alice</a></span> music venue, often has tickets day of, and a fun, smaller spot!</li>
+                  <li><span><a href="https://louisiana.dk/">Louisiana Museum</a></span> art museum outside the city, take the train up north</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Alex</span></summary>
+                <ul class="hotels">
+                  <li>Malmö, Sweden (about 40 min by train across). It's way cheaper!</li>
+                  <li><span><a href="https://disgustingfoodmuseum.com/">Disgusting Food Museum</a></span> a one-of-a-kind attraction</li>
+                  <li><span><a href="https://www.brads.se/">Brads spelcafé</a></span> great for a cosy board game with friends</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Maya</span></summary>
+                <ul class="hotels">
+                  <li><span><a href="https://maps.app.goo.gl/uraMVA2SbCJ2FBXCA">Kongens Have</a></span> park, enjoy the sun</li>
+                  <li><span><a href="https://maps.app.goo.gl/QzrLJeiNQdUHfwu89">Kalvebod Bølge</a></span> or <span><a href="https://maps.app.goo.gl/m6LKSWTRhuRPrrpLA">Fisketorvet</a></span> dip in the water</li>
+                  <li><span><a href="https://maps.app.goo.gl/zXger669AdMZpSk76">Danish Architecture Center</a></span> museum, and grab a coffee at their rooftop cafe</li>
+                  <li><span><a href="https://maps.app.goo.gl/U3FX45NHANZ1b6t7A">Viking Ship Museum</a></span> museum outside the city, and walk around Roskilde</li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="rec">
+                <summary><span>Hanneke</span></summary>
+                <ul class="hotels">
+                  <li><span>Creative Space</span> ceramics studio, with paints, tape, and ceramic pencils</li>
+                  <li><span><a href="https://maps.app.goo.gl/iSRATcwsHMGh6yMVA">Jægersborggade</a></span> a street to walk, cute shops, and Meyers bakery</li>
+                  <li><span>Rundetaarn</span> the Round Tower, city views from the top</li>
+                  <li><span>Dyrehavn</span> deer park outside the city. Cycle or walk, S-train to Klampenborg. Bøllemosen Sø has a boardwalk, and Bakken is free</li>
+                  <li><span>Dragør</span> small town outside the city. Yellow houses, a little harbour, a beach, and a fort</li>
+                  <li><span>Helsingør</span> town outside the city. Kronborg castle, free to roam the grounds, and Markbrød bakery</li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+          <p class="visit-note"><a href="https://jazzfestival.dk/">Copenhagen Jazz Festival</a> and <a href="https://www.roskilde-festival.dk/">Roskilde Festival</a> usually fall around the start of July. Dates for 2028 are not out yet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="colophon">
+      <div>
+        <h2>Organizers</h2>
+        <div class="committees">
+          <div>
+            <p class="role">Scientific organizing committee</p>
+            <p class="pending">To be announced.</p>
+          </div>
+          <div>
+            <p class="role">Local organizing committee</p>
+            <ul class="names">
+              <li>Helena Baungaard-Sørensen</li>
+              <li>Adriana Dropulic</li>
+              <li>Julie Kiel Holm</li>
+              <li>Sarah Pearson</li>
+              <li>Alex Riley</li>
+              <li>Maya Silverman</li>
+              <li>Hanneke Woudenberg</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <div>
+          <h2>Contact</h2>
+          <p class="role"><a href="mailto:stellar.streams.meetings@gmail.com">stellar.streams.meetings@gmail.com</a></p>
+        </div>
+        <div>
+          <h2>Sponsors</h2>
+          <p class="pending">To be announced.</p>
+        </div>
+        <nav class="foot-links" aria-label="Policies">
+          <a href="conduct.html">Code of conduct</a>
+          <button type="button" class="indico-later">Indico event</button>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <p id="soonTip" class="soon" role="tooltip" hidden>This will link to Indico when abstract submission opens.</p>
+  <figure class="waterfront">
+    <img src="assets/nyhavn_banner.jpg" alt="Nyhavn in Copenhagen: the colored waterfront facades, moored boats, and the canal.">
+    <figcaption>Nyhavn, Copenhagen. Photograph by Daderot, 7 May 2012, dedicated to the public domain under CC0 1.0. <a href="https://commons.wikimedia.org/wiki/File:Nyhavn_-_Copenhagen_-_DSC07760.JPG">Wikimedia Commons</a>.</figcaption>
+  </figure>
+  <script>
+    (function () {
+      var brand = document.querySelector(".brand");
+      var hero = document.querySelector(".hero");
+      if (!brand || !hero) return;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function markPaper() {
+        var past = hero.getBoundingClientRect().bottom < brand.getBoundingClientRect().bottom;
+        brand.classList.toggle("on-paper", past);
+      }
+      markPaper();
+      window.addEventListener("scroll", markPaper, { passive: true });
+      window.addEventListener("resize", markPaper);
+      brand.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var tip = document.getElementById("soonTip");
+      var links = document.querySelectorAll(".indico-later");
+      if (!tip || !links.length) return;
+      var pinned = false;
+      function place(x, y) {
+        tip.hidden = false;
+        var pad = 12;
+        var w = tip.offsetWidth;
+        var h = tip.offsetHeight;
+        var left = x + 16;
+        var top = y + 18;
+        if (left + w > window.innerWidth - pad) left = Math.max(pad, x - w - 14);
+        if (top + h > window.innerHeight - pad) top = Math.max(pad, y - h - 14);
+        tip.style.left = left + "px";
+        tip.style.top = top + "px";
+      }
+      function hide() {
+        pinned = false;
+        tip.hidden = true;
+      }
+      links.forEach(function (link) {
+        link.setAttribute("aria-describedby", "soonTip");
+        link.addEventListener("pointerenter", function (event) {
+          if (event.pointerType === "touch") return;
+          place(event.clientX, event.clientY);
+        });
+        link.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
+          place(event.clientX, event.clientY);
+        });
+        link.addEventListener("pointerleave", function (event) {
+          if (event.pointerType === "touch" || pinned) return;
+          tip.hidden = true;
+        });
+        link.addEventListener("focus", function () {
+          var r = link.getBoundingClientRect();
+          place(r.left, r.bottom);
+        });
+        link.addEventListener("blur", function () {
+          if (!pinned) tip.hidden = true;
+        });
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (event.pointerType !== "touch") return;
+          var r = link.getBoundingClientRect();
+          place(r.left + r.width / 2, r.bottom);
+          pinned = true;
+        });
+      });
+      document.addEventListener("pointerdown", function (event) {
+        if (event.target.closest && event.target.closest(".indico-later")) return;
+        hide();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var menus = document.querySelectorAll("details.rec");
+      var stay = document.querySelector(".stay");
+      var stayList = stay ? stay.querySelector(":scope > ul.hotels") : null;
+      function paint(box, list, active) {
+        if (!list) return;
+        var bar = box.querySelector(":scope > .rec-bar");
+        var overflows = active && list.scrollHeight > list.clientHeight + 2;
+        if (!overflows) {
+          if (bar) bar.hidden = true;
+          return;
+        }
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.className = "rec-bar";
+          bar.setAttribute("aria-hidden", "true");
+          var thumb = document.createElement("div");
+          thumb.className = "rec-thumb";
+          bar.appendChild(thumb);
+          box.appendChild(bar);
+        }
+        bar.hidden = false;
+        var thumbEl = bar.firstElementChild;
+        var view = list.clientHeight;
+        var thumbH = Math.max(view * (view / list.scrollHeight), 28);
+        var room = Math.max(view - thumbH, 0);
+        var maxScroll = list.scrollHeight - view;
+        var y = maxScroll > 0 ? (list.scrollTop / maxScroll) * room : 0;
+        bar.style.top = list.offsetTop + "px";
+        bar.style.height = view + "px";
+        thumbEl.style.height = thumbH + "px";
+        thumbEl.style.transform = "translateY(" + y + "px)";
+      }
+      function paintStay() { paint(stay, stayList, true); }
+      menus.forEach(function (details) {
+        var list = details.querySelector(":scope > ul");
+        details.addEventListener("toggle", function () {
+          paint(details, list, details.open);
+          paintStay();
+        });
+        if (list) list.addEventListener("scroll", function () { paint(details, list, details.open); }, { passive: true });
+      });
+      if (stayList) stayList.addEventListener("scroll", paintStay, { passive: true });
+      window.addEventListener("resize", function () {
+        menus.forEach(function (details) {
+          paint(details, details.querySelector(":scope > ul"), details.open);
+        });
+        paintStay();
+      });
+      paintStay();
+    })();
+  </script>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var canvas = document.getElementById("yawCanvas");
+      var hero = document.querySelector(".hero");
+      if (reduce || !canvas || !hero) return;
+      var n = 360;
+      var stepMs = 100;
+      var ctx = canvas.getContext("2d", { alpha: false });
+      var images = [];
+      var pos = 0;
+      var last = 0;
+      var dragging = false;
+      var pointer = null;
+      function resize() {
+        var r = Math.min(window.devicePixelRatio || 1, 2);
+        var rect = hero.getBoundingClientRect();
+        var w = Math.max(1, Math.round(rect.width * r));
+        var h = Math.max(1, Math.round(rect.height * r));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+      function drawCover(img, alpha) {
+        var iw = img.naturalWidth;
+        var ih = img.naturalHeight;
+        if (!iw || !ih) return;
+        var scale = Math.max(canvas.width / iw, canvas.height / ih);
+        var w = iw * scale;
+        var h = ih * scale;
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      }
+      function frame(now) {
+        if (!last) last = now;
+        var dt = Math.min(now - last, 40);
+        last = now;
+        if (!dragging) pos += dt / stepMs;
+        pos = ((pos % n) + n) % n;
+        resize();
+        var i = Math.floor(pos);
+        var f = pos - i;
+        var next = (i + 1) % n;
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#102040";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawCover(images[i], 1);
+        if (f > 0 && images[next]) drawCover(images[next], f);
+        window.requestAnimationFrame(frame);
+      }
+      var left = n;
+      for (var k = 0; k < n; k++) {
+        images[k] = new Image();
+        images[k].onload = function () {
+          left -= 1;
+          if (left === 0) window.requestAnimationFrame(frame);
+        };
+        images[k].src = "assets/frames/circle_" + String(k).padStart(3, "0") + ".jpg";
+      }
+      window.addEventListener("resize", resize);
+      function interactiveTarget(target) {
+        return target.closest && target.closest("a, button");
+      }
+      hero.addEventListener("pointerdown", function (event) {
+        if (event.button !== 0 || interactiveTarget(event.target)) return;
+        pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+      hero.addEventListener("pointermove", function (event) {
+        if (!pointer || event.pointerId !== pointer.id) return;
+        var dx = event.clientX - pointer.x;
+        var dy = event.clientY - pointer.y;
+        if (!dragging) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dy) > Math.abs(dx)) {
+            pointer = null;
+            return;
+          }
+          dragging = true;
+          hero.classList.add("is-turning");
+          hero.setPointerCapture(event.pointerId);
+        }
+        var rect = hero.getBoundingClientRect();
+        pos -= (dx / (rect.width || 1)) * n;
+        pos = ((pos % n) + n) % n;
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+      });
+      function releasePointer(event) {
+        if (!pointer || event.pointerId !== pointer.id) return;
+        dragging = false;
+        pointer = null;
+        hero.classList.remove("is-turning");
+      }
+      hero.addEventListener("pointerup", releasePointer);
+      hero.addEventListener("pointercancel", releasePointer);
+    })();
+  </script>
+</body>
+</html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Streams28: The Population Edition</title>
   <meta name="description" content="Copenhagen, 3–7 July 2028.">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=32">
   <link rel="stylesheet" href="colorscheme3.css?v=4">
 </head>
 <body>
@@ -21,13 +21,14 @@
 <path class="ribbon" fill-rule="evenodd" d="M48.0 309.5L37.0 309.5L40.0 307.5L94.0 297.5L164.0 281.5L215.0 271.5L268.0 263.5L298.0 261.5L299.0 260.5L316.0 260.5L317.0 259.5L361.0 259.5L362.0 260.5L380.0 260.5L381.0 261.5L393.0 261.5L407.0 263.5L444.0 264.5L445.0 263.5L466.0 262.5L492.0 256.5L519.0 244.5L531.0 236.5L570.0 200.5L605.0 177.5L617.5 165.0L625.5 151.0L628.0 143.5L629.5 146.0L634.5 170.0L634.5 185.0L630.5 194.0L624.5 203.0L615.0 212.5L602.0 221.5L548.0 250.5L514.0 263.5L486.0 270.5L459.0 274.5L448.0 274.5L447.0 275.5L398.0 275.5L397.0 274.5L376.0 274.5L375.0 273.5L304.0 273.5L303.0 274.5L275.0 275.5L274.0 276.5L246.0 278.5L245.0 279.5L202.0 284.5L128.0 297.5L122.0 297.5L96.0 302.5L48.5 309.0Z"/>
 </svg>
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#aims">About</a></li>
         <li><a href="#program">Program</a></li>
         <li><a href="#speakers">Speakers</a></li>
         <li><a href="#copenhagen">Visiting Copenhagen</a></li>
         <li><button type="button" class="register indico-later">Register</button></li>
       </ul>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </nav>
     <div class="hero-copy">
       <p class="kicker">Copenhagen · 3–7 July 2028 · Niels Bohr Institute</p>
@@ -73,11 +74,11 @@
     <section class="wrap speakers" id="speakers">
       <p class="eyebrow">Keynote Speakers</p>
       <ul class="speaker-row">
-        <li>Ting<br>Li</li>
-        <li>Nora<br>Shipp</li>
-        <li>Vasily<br>Belokurov</li>
-        <li>Adrian<br>Price-Whelan</li>
-        <li>Ana<br>Bonaca</li>
+        <li>Ting <br>Li</li>
+        <li>Nora <br>Shipp</li>
+        <li>Vasily <br>Belokurov</li>
+        <li>Adrian <br>Price-Whelan</li>
+        <li>Ana <br>Bonaca</li>
       </ul>
     </section>
 
@@ -360,6 +361,30 @@
   </figure>
   <script>
     (function () {
+      var btn = document.getElementById("menuToggle");
+      var list = document.getElementById("navLinks");
+      if (!btn || !list) return;
+      function setOpen(open) {
+        list.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      btn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setOpen(!list.classList.contains("open"));
+      });
+      list.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setOpen(false);
+      });
+      document.addEventListener("click", function (event) {
+        if (!list.contains(event.target) && event.target !== btn) setOpen(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") setOpen(false);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
       var brand = document.querySelector(".brand");
       var hero = document.querySelector(".hero");
       if (!brand || !hero) return;
@@ -383,6 +408,8 @@
       var links = document.querySelectorAll(".indico-later");
       if (!tip || !links.length) return;
       var pinned = false;
+      var timer = null;
+      var pinY = 0;
       function place(x, y) {
         tip.hidden = false;
         var pad = 12;
@@ -396,6 +423,7 @@
         tip.style.top = top + "px";
       }
       function hide() {
+        clearTimeout(timer);
         pinned = false;
         tip.hidden = true;
       }
@@ -422,12 +450,22 @@
         });
         link.addEventListener("click", function (event) {
           event.preventDefault();
-          if (event.pointerType !== "touch") return;
           var r = link.getBoundingClientRect();
-          place(r.left + r.width / 2, r.bottom);
+          tip.hidden = false;
+          var w = tip.offsetWidth;
+          var h = tip.offsetHeight;
+          var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+          var top = r.bottom + 8;
+          if (top + h > window.innerHeight - 12) top = Math.max(12, r.top - h - 8);
+          tip.style.left = left + "px";
+          tip.style.top = top + "px";
           pinned = true;
+          pinY = window.scrollY;
+          clearTimeout(timer);
+          timer = setTimeout(hide, 3500);
         });
       });
+      window.addEventListener("scroll", function () { if (pinned && Math.abs(window.scrollY - pinY) > 40) hide(); }, { passive: true });
       document.addEventListener("pointerdown", function (event) {
         if (event.target.closest && event.target.closest(".indico-later")) return;
         hide();
